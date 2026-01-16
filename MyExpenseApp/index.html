@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>FinTrack Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="apple-touch-icon" href="icon.ico">
+    <link rel="icon" type="image/png" href="icon.ico">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-v2.css?v=1.0.5">
+
+</head>
+<body class="light-mode">
+
+    <div id="landing-page" style="display:none;">
+        <i class="fas fa-wallet" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+        <h1 class="hero-title">FinTrack Pro</h1>
+        <p class="hero-subtitle" id="hero-sub">Master your money. Stop guessing where your salary went. Build financial independence with discipline.</p>
+        
+        <div class="feature-grid">
+                       <div class="feature-box">
+                <i class="fas fa-shield-alt" style="color: var(--accent); font-size: 1.5rem;"></i>
+                <h3 id="feat-1-title">100% Private</h3>
+                <p style="font-size:0.9rem; color:var(--text-sec)" id="feat-1-desc">Your data stays on this device. No servers, no tracking.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-bell" style="color: orange; font-size: 1.5rem;"></i>
+                <h3 id="feat-2-title">Smart Alerts</h3>
+                <p style="font-size:0.9rem; color:var(--text-sec)" id="feat-2-desc">Get warned before you run out of budget.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-chart-line" style="color: var(--primary); font-size: 1.5rem;"></i>
+                <h3 id="feat-3-title">Analytics</h3>
+                <p style="font-size:0.9rem; color:var(--text-sec)" id="feat-3-desc">Visual reports to understand your spending habits.</p>
+            </div>
+        </div>
+<div class="landing-section">
+    <h2 style="color:var(--primary); margin-bottom:10px;">Who is this app for?</h2>
+    <ul class="who-list">
+  <li>Students managing pocket money or allowances</li>
+  <li>Salaried professionals tracking monthly expenses</li>
+  <li>Anyone who wants financial discipline without complexity</li>
+</ul>
+
+</div>
+<div style="max-width:900px; width:100%; margin-bottom:30px; text-align:left;">
+    <h2 style="color:var(--primary); margin-bottom:15px;">How FinTrack Pro Works</h2>
+    <ol style="line-height:1.8; color:var(--text-sec); padding-left:20px;">
+        <li><strong>Set your monthly budget</strong> – define how much you want to spend.</li>
+        <li><strong>Track every expense</strong> – cash, UPI, or credit card.</li>
+        <li><strong>Get smart alerts</strong> – warnings before you overspend.</li>
+        <li><strong>Analyze your habits</strong> – understand where your money goes.</li>
+    </ol>
+</div>
+
+        <button class="btn btn-primary btn-lg" onclick="enterApp()" id="btn-start">Get Started &rarr;</button>
+        
+       
+            <div style="max-width:900px; width:100%; margin-top:30px;">
+    <h2 style="color:var(--primary); margin-bottom:10px;">Why FinTrack Pro?</h2>
+    <ul style="
+    color:var(--text-sec);
+    line-height:1.7;
+    padding-left: 18px;
+    margin-top: 10px;
+">
+        <li>No login. No signup. No ads.</li>
+        <li>Works fully offline.</li>
+        <li>Your data never leaves your device.</li>
+        <li>Simple design focused on discipline, not distractions.</li>
+    </ul>
+</div>
+ <div style="margin-top: 40px; font-size: 0.8rem; color: var(--text-sec);">
+            Developed by <strong>Nikhil</strong>
+        </div>
+    </div>
+
+    <div id="setup-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🚀 Setup Profile</h2>
+            <p style="color:var(--text-sec);">Let's define your financial goals.</p>
+            
+            <div class="input-group">
+                <label id="lbl-name">Your Name</label>
+                <input type="text" id="setup-name" placeholder="Ex: John Doe">
+            </div>
+            <div class="input-group">
+                <label id="lbl-cash">Current Cash/Bank Balance (₹)</label>
+                <input type="number" id="setup-cash" placeholder="Current money in hand" min="0">
+            </div>
+            <div class="input-group">
+                <label id="lbl-budget">Monthly Expense Limit (Target)</label>
+                <input type="number" id="setup-budget" placeholder="Ex: 5000" min="0">
+            </div>
+            
+            <div class="input-group">
+                <label id="lbl-cc-q">Do you have a Credit Card?</label>
+                <select id="setup-has-cc" onchange="toggleSetupCC()">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div id="setup-cc-section" style="display:none;">
+                <div class="input-group">
+                    <label id="lbl-cc-lim">Credit Card Total Limit</label>
+                    <input type="number" id="setup-cc-limit" placeholder="Ex: 40000" min="0">
+                </div>
+                <div class="input-group">
+                    <label id="lbl-bill">Bill Payment Date</label>
+                    <input type="number" id="setup-bill-date" placeholder="Ex: 15" min="1" max="31">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="completeSetup()" id="btn-save-profile">Save Profile</button>
+        </div>
+    </div>
+
+    <div id="manual-modal" class="modal-overlay">
+        <div class="modal-box" style="text-align: left;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="man-title">📘 User Manual</h2>
+                <i class="fas fa-times" onclick="document.getElementById('manual-modal').classList.remove('active')" style="cursor:pointer;"></i>
+            </div>
+            <div class="manual-content">
+                <h3 id="man-h1">What is this app?</h3>
+                <p id="man-p1">FinTrack Pro is a personal expense manager designed to help students and professionals track their daily spending.</p>
+                
+                <h3 id="man-h2">How to use?</h3>
+                <ul id="man-ul">
+                    <li><strong>Add Expense:</strong> Click the "Record New Expense" button.</li>
+                    <li><strong>Limits:</strong> App warns you if you cross 50% or 90% budget.</li>
+                    <li><strong>Data:</strong> Everything is stored locally on this device.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <div class="logo"><i class="fas fa-wallet"></i> FinTrack</div>
+        <div class="nav-item active" onclick="showTab('dashboard')" id="nav-dash">
+            <i class="fas fa-home"></i> <span class="nav-text">Dashboard</span>
+        </div>
+        <div class="nav-item" onclick="showTab('analytics')" id="nav-analytics">
+            <i class="fas fa-chart-pie"></i> <span class="nav-text">Analytics</span>
+        </div>
+        <div class="nav-item" onclick="showTab('settings')" id="nav-settings">
+            <i class="fas fa-user-cog"></i> <span class="nav-text">Settings</span>
+        </div>
+        <div class="nav-item" onclick="document.getElementById('manual-modal').classList.add('active')">
+            <i class="fas fa-book"></i> <span class="nav-text">User Manual</span>
+        </div>
+        
+        <div class="footer-brand">
+            &copy; 2026 FinTrack<br>
+            Developed by <strong>Nikhil</strong>
+        </div>
+    </nav>
+
+    <div class="main-area">
+        <div class="header">
+            <div>
+                <h2 id="welcome-msg">Hi User</h2>
+                <span style="color: var(--text-sec)" id="header-subtitle">Financial Overview</span>
+            </div>
+            <div class="header-actions">
+                <div class="icon-btn" onclick="toggleLanguage()" title="Switch Language">
+                    <i class="fas fa-language"></i> <span id="lang-ind" style="font-size:0.7rem; font-weight:bold; margin-left:3px;">EN</span>
+                </div>
+                <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-dashboard">
+            <button class="btn btn-add-desktop" onclick="openAddModal()" id="btn-main-add">
+                <i class="fas fa-plus-circle"></i> Record New Expense
+            </button>
+
+            <div class="grid">
+                <div class="card" style="border-left: 5px solid var(--accent);">
+                    <span style="color:var(--text-sec)" id="card-net-title">Net Available (Cash+Bank)</span>
+                    <div class="stat-value" id="disp-cash">₹0</div>
+                </div>
+
+                <div class="card">
+                    <span style="color:var(--text-sec)" id="card-bud-title">Monthly Budget Used</span>
+                    <div style="display:flex; justify-content:space-between; margin-top:5px;">
+                        <strong id="disp-budget-used">0</strong>
+                        <small id="disp-budget-limit">/ 0</small>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="bar-budget" style="width:0%; background:var(--primary);"></div>
+                    </div>
+                    <p id="budget-warning" style="font-weight:600; font-size:0.8rem; margin-top:8px; display:none;"></p>
+                </div>
+
+                <div class="card" id="card-cc-display" style="display:none;">
+                    <span style="color:var(--text-sec)" id="card-cc-title">Credit Card Usage</span>
+                    <div style="display:flex; justify-content:space-between; margin-top:5px;">
+                        <strong id="disp-cc-used">0</strong>
+                        <small id="disp-cc-limit">/ 0</small>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="bar-cc" style="width:0%; background: orange;"></div>
+                    </div>
+                    <small style="margin-top:5px; display:block; color:var(--text-sec);"><span id="txt-due">Due Date:</span> <span id="disp-bill-date"></span></small>
+                </div>
+            </div>
+
+            <h3 style="margin-top:30px;" id="title-recent">Recent Transactions</h3>
+            <ul class="tx-list" id="tx-list">
+                </ul>
+            
+            <div class="footer-brand" style="display:none;" id="mobile-footer">
+                &copy; 2026 FinTrack • Developed by <strong>Nikhil</strong>
+            </div>
+        </div>
+
+        <div id="tab-analytics" style="display:none;">
+            <div class="card" style="text-align:center;">
+                <h3 id="title-breakdown">Expense Breakdown</h3>
+                <div style="width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(var(--border) 0% 100%); margin: 20px auto; position: relative;" id="pie-chart">
+                    <div style="position:absolute; top:40px; left:40px; width:120px; height:120px; background:var(--card); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;" id="pie-text">₹0</div>
+                </div>
+                <div id="pie-legend" style="display:flex; gap:15px; justify-content:center;"></div>
+            </div>
+        </div>
+        <div id="tab-settings" style="display:none;">
+            <div class="card">
+                <h3 id="title-settings">Settings</h3>
+                <div class="input-group">
+    <label>Do you have a Credit Card?</label>
+    <select id="edit-has-cc" onchange="toggleSettingsCC()">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+    </select>
+</div>
+                <div class="input-group">
+                    <label id="lbl-up-bud">Update Budget Limit</label>
+                    <input type="number" id="edit-budget">
+                </div>
+                <div class="input-group">
+                    <label id="lbl-up-cash">Update Cash/Bank Balance</label>
+                    <input type="number" id="edit-cash">
+                </div>
+              <div id="settings-cc-section">
+       <div class="input-group">
+        <label id="lbl-up-cc">Credit Card Limit</label>
+        <input type="number" id="edit-cc-limit">
+    </div>
+    <div class="input-group">
+        <label>Credit Card Bill Due Date</label>
+        <input type="number" id="edit-bill-date" min="1" max="31">
+    </div>
+</div>
+</div>
+                <button class="btn btn-primary" onclick="updateProfile()" id="btn-save-changes">Save Changes</button>
+                
+                <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;">
+                
+                <h3 style="color:var(--danger)">Danger Zone</h3>
+                <button class="btn btn-danger" onclick="fullReset()" id="btn-reset">Reset Entire App</button>
+            </div>
+        </div>
+    </div>
+    <div class="fab" onclick="openAddModal()"><i class="fas fa-plus"></i></div>
+    <div class="mobile-nav">
+        <div class="m-item active" onclick="showTab('dashboard')"><i class="fas fa-home"></i> Home</div>
+        <div class="m-item" onclick="showTab('analytics')"><i class="fas fa-chart-pie"></i> Stats</div>
+        <div class="m-item" onclick="document.getElementById('manual-modal').classList.add('active')"><i class="fas fa-book"></i> Help</div>
+        <div class="m-item" onclick="showTab('settings')"><i class="fas fa-user-cog"></i> Profile</div>
+    </div>
+    <div id="add-modal" class="modal-overlay">
+        <div class="modal-box" style="text-align:left;">
+            <div style="display:flex; justify-content:space-between;">
+                <h3 id="title-add-exp">💸 Add Expense</h3>
+                <i class="fas fa-times" onclick="closeAddModal()" style="cursor:pointer; font-size:1.2rem;"></i>
+            </div>   
+            <div style="background: rgba(239, 68, 68, 0.1); color: var(--danger); padding:10px; border-radius:8px; margin-bottom:15px; display:none;" id="expense-alert"></div>
+
+            <div class="input-group">
+                <label id="lbl-amt">Amount</label>
+                <input type="number" id="new-amount" placeholder="0" min="0">
+            </div>
+            <div class="input-group">
+                <label id="lbl-desc">Description</label>
+                <input type="text" id="new-desc" placeholder="Momos, Recharge, etc.">
+            </div>
+            <div class="input-group">
+                <label id="lbl-mode">Payment Mode</label>
+                <select id="new-mode">
+                    <option value="cash">Cash / Bank / UPI</option>
+                    <option value="cc">Credit Card</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="saveExpense(false)" id="btn-save-exp">Save Expense</button>
+            <button class="btn btn-danger" id="btn-emergency" style="margin-top:10px; display:none;" onclick="saveExpense(true)">🚨 Emergency Save</button>
+        </div>
+    </div>
+    <script src="app-v2.js?v=1.0.5"></script>
+  <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('App Registered!', reg.scope))
+                    .catch(err => console.log('App Fail:', err));
+            });
+        }
+    </script>   
+</body>
+</html>

@@ -1,0 +1,274 @@
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+/* --- THEME & VARIABLES --- */
+        :root {
+            --bg: #f3f4f6;
+            --sidebar: #ffffff;
+            --card: #ffffff;
+            --text: #1f2937;
+            --text-sec: #6b7280;
+            --primary: #4f46e5;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode {
+            --bg: #111827;
+            --sidebar: #1f2937;
+            --card: #1f2937;
+            --text: #f9fafb;
+            --text-sec: #9ca3af;
+            --primary: #818cf8;
+            --border: #374151;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+        }
+
+        /* MOBILE FIX: Prevent elastic scrolling */
+     body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+        
+        /* --- LANDING PAGE --- */
+        #landing-page {
+  position: relative;
+  width: 100%;
+    max-width: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+        .hero-title { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+        .hero-subtitle { font-size: 1rem; color: var(--text-sec); max-width: 600px; margin-bottom: 40px; }
+       .feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 40px;
+  box-sizing: border-box;
+}
+@media (min-width: 600px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+        .feature-box { background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
+        
+        /* --- LAYOUT --- */
+        .sidebar { width: 260px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 25px; display: flex; flex-direction: column; transition: 0.3s; position: relative; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+        
+        .nav-item { padding: 15px; border-radius: 12px; cursor: pointer; color: var(--text-sec); font-weight: 600; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; transition: 0.2s; }
+        .nav-item:hover { background: var(--bg); color: var(--primary); }
+        .nav-item.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+
+        .footer-brand { margin-top: auto; font-size: 0.75rem; color: var(--text-sec); text-align: center; padding-top: 20px; border-top: 1px solid var(--border); }
+
+        .main-area { 
+            flex: 1; 
+            padding: 20px; /* Reduced from 30px for mobile */
+            overflow-y: auto; 
+            position: relative; 
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header-actions { display: flex; gap: 10px; }
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+        
+        /* --- CARDS & GRID --- */
+        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; } /* Default to single column for mobile */
+        @media(min-width: 768px) { .grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; } }
+
+        .card { background: var(--card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow); position: relative; }
+        .stat-value { font-size: 2rem; font-weight: 800; margin: 10px 0; }
+        
+        .progress-track { background: var(--border); height: 10px; border-radius: 5px; overflow: hidden; margin-top: 15px; }
+        .progress-fill { height: 100%; transition: width 0.5s ease; }
+
+        /* --- BUTTONS --- */
+        .btn { padding: 14px 20px; border-radius: 12px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 1rem; transition: 0.2s; }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-lg { padding: 15px 40px; font-size: 1.2rem; width: auto; }
+        
+        /* Desktop Add Button */
+        .btn-add-desktop { 
+            background: linear-gradient(135deg, var(--primary), var(--accent)); 
+            color: white; 
+            padding: 15px; 
+            border-radius: 15px; 
+            font-size: 1.1rem; 
+            margin-bottom: 20px; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- INPUTS --- */
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; font-size: 0.9rem; margin-bottom: 8px; color: var(--text); font-weight: 700; }
+        /* MOBILE FIX: Font size 16px prevents iOS zoom */
+        input, select { 
+            width: 100%; 
+            padding: 14px; 
+            border-radius: 10px; 
+            border: 1px solid var(--border); 
+            background: var(--bg); 
+            color: var(--text); 
+            box-sizing: border-box; 
+            outline: none; 
+            font-size: 16px !important; 
+        }
+        
+        /* --- MODALS --- */
+        .modal-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.85); z-index: 1000; 
+            display: flex; align-items: center; justify-content: center; 
+            backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: 0.3s; 
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        
+        /* MOBILE FIX: Modal fits screen better */
+        .modal-box { 
+            background: var(--card); 
+            width: 90%; 
+            max-width: 500px; 
+            padding: 25px; 
+            border-radius: 20px; 
+            text-align: center; 
+            max-height: 85vh; 
+            overflow-y: auto; 
+            border: 1px solid var(--border); 
+        }
+
+        /* Manual Styles */
+        .manual-content { text-align: left; line-height: 1.6; color: var(--text-sec); }
+        .manual-content h3 { color: var(--primary); margin-top: 20px; }
+
+        /* --- MOBILE NAV --- */
+        .mobile-nav { display: none; }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .mobile-nav { 
+                display: flex; position: fixed; bottom: 0; left: 0; width: 100%; 
+                background: var(--card); border-top: 1px solid var(--border); 
+                padding: 10px 0; justify-content: space-around; z-index: 500; 
+                padding-bottom: env(safe-area-inset-bottom); /* iPhone X+ fix */
+                height: 70px;
+            }
+            .m-item { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--text-sec); gap: 4px; flex: 1;}
+            .m-item.active { color: var(--primary); }
+            
+            /* Give space for bottom nav */
+            .main-area { padding-bottom: 90px; padding-left: 15px; padding-right: 15px; } 
+            
+            .btn-add-desktop { display: none; }
+            .footer-brand { display: block; margin-top: 20px; padding-bottom: 20px; }
+            .hero-title { font-size: 2rem; }
+        }
+        
+        .fab { position: fixed; bottom: 85px; right: 20px; width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 400; display: none; }
+        @media (max-width: 768px) { .fab { display: flex; } }
+
+        /* Transaction List */
+        .tx-list { list-style: none; padding: 0; }
+        .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card); margin-bottom: 10px; border-radius: 12px; border: 1px solid var(--border); }
+        .time-tag { font-size: 0.75rem; background: var(--bg); padding: 2px 6px; border-radius: 4px; margin-left: 5px; color: var(--text-sec); }
+        /* ===== MOBILE FULL WIDTH FIX ===== */
+@media (max-width: 480px) {
+    .main-area {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    #landing-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+/* ===== MOBILE LANDING PAGE FULL FIT FIX ===== */
+@media (max-width: 600px) {
+  #landing-page {
+    height: 100vh !important;
+    padding: 15px !important;
+    overflow-y: auto !important;
+  }
+
+  .hero-title {
+    font-size: 1.8rem !important;
+    line-height: 2rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem !important;
+    line-height: 1.4rem !important;
+  }
+
+  .feature-box {
+    padding: 15px !important;
+  }
+  .landing-section {
+  width: 100%;
+  max-width: 900px;
+}
+}
+@media (max-width: 600px) {
+  .landing-section {
+    max-width: 100%;
+    text-align: left;
+  }
+}
+.who-list {
+  padding-left: 20px;
+  margin: 0;
+  color: var(--text-sec);
+}
+
+.who-list li {
+  margin-bottom: 8px;
+}
+* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body {
+  position: relative;
+}
